@@ -1,0 +1,52 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Maven Wrapper (script seul) - LAB12
+# Télécharge la distribution Maven indiquée dans .mvn/wrapper/maven-wrapper.properties
+# dans ~/.m2/wrapper/dists/ (une seule fois), puis exécute Maven.
+# Prérequis : un JDK (JAVA_HOME ou java dans le PATH) + curl ou wget + unzip.
+# ----------------------------------------------------------------------------
+set -e
+
+BASE_DIR=$(cd "$(dirname "$0")" && pwd)
+PROPS="$BASE_DIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$PROPS" ]; then
+  echo "Erreur : $PROPS introuvable" >&2
+  exit 1
+fi
+
+DIST_URL=$(sed -n 's/^distributionUrl=//p' "$PROPS" | tr -d '\r')
+if [ -z "$DIST_URL" ]; then
+  echo "Erreur : distributionUrl absent de $PROPS" >&2
+  exit 1
+fi
+
+DIST_FILE=$(basename "$DIST_URL")          # apache-maven-3.9.9-bin.zip
+DIST_NAME=${DIST_FILE%-bin.zip}            # apache-maven-3.9.9
+MAVEN_USER_HOME=${MAVEN_USER_HOME:-"$HOME/.m2"}
+DIST_DIR="$MAVEN_USER_HOME/wrapper/dists/$DIST_NAME"
+MAVEN_HOME="$DIST_DIR/$DIST_NAME"
+
+if [ ! -x "$MAVEN_HOME/bin/mvn" ]; then
+  echo "Téléchargement de $DIST_URL"
+  mkdir -p "$DIST_DIR"
+  TMP_ZIP="$DIST_DIR/$DIST_FILE.part"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL -o "$TMP_ZIP" "$DIST_URL"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$TMP_ZIP" "$DIST_URL"
+  else
+    echo "Erreur : curl ou wget est requis pour télécharger Maven" >&2
+    exit 1
+  fi
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q -o "$TMP_ZIP" -d "$DIST_DIR"
+  else
+    # Repli : jar (fourni par le JDK) sait extraire une archive zip
+    (cd "$DIST_DIR" && jar xf "$TMP_ZIP")
+  fi
+  rm -f "$TMP_ZIP"
+  chmod +x "$MAVEN_HOME/bin/mvn" 2>/dev/null || true
+fi
+
+exec "$MAVEN_HOME/bin/mvn" -f "$BASE_DIR/pom.xml" "$@"

@@ -1,0 +1,17 @@
+<jmeterTestPlan>
+    <hashTree>
+        <ThreadGroup>
+            <stringProp name="ThreadGroup.num_threads">10</stringProp>
+            <stringProp name="ThreadGroup.ramp_time">5</stringProp>
+            <stringProp name="ThreadGroup.duration">60</stringProp>
+        </ThreadGroup>
+        <hashTree>
+            <HTTPSamplerProxy>
+                <stringProp name="HTTPSampler.domain">localhost</stringProp>
+                <stringProp name="HTTPSampler.port">8080</stringProp>
+                <stringProp name="HTTPSampler.path">/api/products</stringProp>
+                <stringProp name="HTTPSampler.method">GET</stringProp>
+            </HTTPSamplerProxy>
+        </hashTree>
+    </hashTree>
+</jmeterTestPlan>

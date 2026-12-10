@@ -1,0 +1,15 @@
+<HTTPSamplerProxy>
+    <stringProp name="HTTPSampler.domain">localhost</stringProp>
+    <stringProp name="HTTPSampler.port">8080</stringProp>
+    <stringProp name="HTTPSampler.path">/api/products/1</stringProp>
+    <stringProp name="HTTPSampler.method">PUT</stringProp>
+    <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+    <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+        <collectionProp name="Arguments.arguments">
+            <elementProp name="body" elementType="HTTPArgument">
+                <stringProp name="Argument.value">{"name":"Updated Prod","price":20.00}</stringProp>
+                <stringProp name="Argument.metadata">=+</stringProp>
+            </elementProp>
+        </collectionProp>
+    </elementProp>
+</HTTPSamplerProxy>

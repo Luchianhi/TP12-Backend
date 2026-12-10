@@ -1,0 +1,6 @@
+<HTTPSamplerProxy>
+    <stringProp name="HTTPSampler.domain">localhost</stringProp>
+    <stringProp name="HTTPSampler.port">8080</stringProp>
+    <stringProp name="HTTPSampler.path">/api/products/1</stringProp>
+    <stringProp name="HTTPSampler.method">DELETE</stringProp>
+</HTTPSamplerProxy>

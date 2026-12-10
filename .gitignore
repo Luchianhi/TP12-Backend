@@ -1,0 +1,30 @@
+# Résultats générés (mesures locales, non livrées)
+results/
+reports/
+*.jtl
+jmeter.log
+stats.csv
+logs_*.txt
+
+# Builds / dépendances
+springboot/target/
+express/node_modules/
+laravel/vendor/
+laravel/node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Secrets / environnement local
+.env
+**/.env
+!**/.env.example
+
+# Documents de travail non livrés
+GUIDE_LAB12.md
+GUIDE_TESTS.md
+autres_conteneurs.txt
+.Rhistory
